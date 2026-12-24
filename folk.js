@@ -399,7 +399,7 @@ const folkQuotes = [
     'lake',
   ],
   [
-    '五颜六色的花丛\n没有一个特别喜欢的颜色',
+    '她是一个不会轻易\n被打动的女孩',
     '赵雷',
     '朵',
     '4yGFkg81EMzMF9iGSCZkLj',
