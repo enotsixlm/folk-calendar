@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>民谣日历 · 每日一读</title>
+    <link rel="icon" href="folk-192.png" />
+    <link rel="apple-touch-icon" href="folk-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="poster.css" />
+    <script src="quotes.js" defer></script>
+    <script src="famous.js" defer></script>
+    <script src="folk.js" defer></script>
+    <script src="calendar.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <div class="masthead" hidden>
+        <details>
+          <summary>
+            <svg class="mark" viewBox="0 0 32 28" aria-hidden="true">
+              <path
+                d="M0 16C0 7 5 2 14 0v5c-4 1-6 4-6 8h6v14H0zM18 16C18 7 23 2 32 0v5c-4 1-6 4-6 8h6v14H18z"
+              />
+            </svg>
+            <h1></h1>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+        </details>
+      </div>
+      <article class="calendar">
+        <header>
+          <i class="ring" aria-hidden="true"></i>
+          <i class="ring" aria-hidden="true"></i>
+          <span class="star" aria-hidden="true"></span>
+          <h1>毛选日历</h1>
+          <span class="star" aria-hidden="true"></span>
+        </header>
+        <div class="dateline">
+          <time id="day"></time>
+          <input type="date" id="date-picker" aria-label="选择日历日期" title="选择日期" hidden />
+          <div>
+            <div id="month"></div>
+            <div id="weekday"></div>
+          </div>
+          <span class="seal" aria-hidden="true">每日<br />一读</span>
+        </div>
+        <section aria-live="polite" aria-atomic="true">
+          <blockquote></blockquote>
+          <a
+            id="source"
+            class="citation"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="阅读原文"
+          ></a>
+          <div class="credit">
+            <button id="reference" class="citation" title="查看出处" aria-haspopup="dialog" hidden>
+              <strong></strong><span></span
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+            </button>
+            <a id="listen" target="_blank" rel="noopener noreferrer" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z" /></svg>
+              Spotify
+            </a>
+          </div>
+        </section>
+        <img width="1500" height="540" alt="" />
+      </article>
+      <nav aria-label="阅读操作">
+        <button id="save" aria-label="收藏本句" aria-pressed="false" title="收藏本句">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20.8 5.8a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z"
+              transform="translate(0 -1)"
+            />
+          </svg>
+          <span></span>
+        </button>
+        <button id="today" hidden>回到今日</button>
+        <button id="next">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M21 4v6h-6M3 20v-6h6M4 9a8.5 8.5 0 0 1 14-3.1l3 4M20 15a8.5 8.5 0 0 1-14 3.1l-3-4"
+            />
+          </svg>
+          <span>换一句</span>
+        </button>
+        <button id="library" title="语录集与收藏" aria-label="语录集与收藏">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14" />
+          </svg>
+        </button>
+        <output role="status"></output>
+      </nav>
+      <div id="series"></div>
+    </main>
+    <dialog id="collection" aria-label="语录集">
+      <div class="tabs">
+        <button id="all" aria-pressed="true">全部语录</button>
+        <button id="saved" aria-pressed="false">我的收藏</button>
+        <button id="close" aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </div>
+      <div id="entries"></div>
+    </dialog>
+    <dialog id="excerpt" aria-labelledby="work">
+      <form method="dialog" class="tabs">
+        <strong id="work"></strong>
+        <button aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </form>
+      <div id="original"></div>
+      <footer>
+        <span id="edition"></span>
+        <a target="_blank" rel="noopener noreferrer" hidden>阅读全文 ↗</a>
+      </footer>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "民谣日历 · 每日一读",
+  "short_name": "民谣日历",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    { "src": "folk-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "folk-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

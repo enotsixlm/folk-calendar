@@ -1,0 +1,536 @@
+.poster-page {
+  --accent: #11736d;
+  --paper: #fbfcfc;
+  color: #162a36;
+  background: #f3f6f7;
+  padding: max(20px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.poster-page::before,
+.poster-page dialog::before,
+.poster #month {
+  display: none;
+}
+.masthead summary::-webkit-details-marker {
+  display: none;
+}
+.poster-page main {
+  width: min(960px, 100%, max(630px, calc(150svh - 192px)));
+}
+.masthead:not([hidden]),
+.masthead summary,
+.masthead #library,
+.poster .dateline,
+.poster #reference,
+.poster nav {
+  display: flex;
+  align-items: center;
+}
+.masthead {
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-bottom: clamp(10px, 2cqw, 20px);
+}
+.masthead details {
+  position: relative;
+  z-index: 2;
+}
+.masthead summary {
+  list-style: none;
+  cursor: pointer;
+  gap: 8px;
+  min-height: 44px;
+}
+.masthead h1 {
+  margin: 0;
+  font-size: clamp(18px, 2.35cqw, 22px);
+  letter-spacing: 0.04em;
+}
+.masthead summary svg {
+  width: 16px;
+  stroke-width: 2;
+}
+.masthead .mark {
+  width: 1.6em;
+  height: auto;
+  stroke: none;
+  fill: var(--accent);
+  margin-right: 3px;
+}
+.masthead #series {
+  position: absolute;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 3px;
+  border-radius: 12px;
+  background: white;
+  white-space: nowrap;
+  padding: 6px 20px;
+  color: inherit;
+  box-shadow: 0 6px 26px #18314021;
+}
+.masthead #library {
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 44px;
+}
+.masthead button:hover,
+.masthead summary:hover {
+  color: var(--accent);
+}
+.poster {
+  --inset: 7.6cqw;
+  --cover: var(--wide);
+  position: relative;
+  border-radius: clamp(20px, 3cqw, 32px);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  box-shadow:
+    0 18px 44px -18px #17354542,
+    0 2px 6px #1329360a;
+  background:
+    linear-gradient(transparent 72%, #07172b99),
+    var(--cover) center/100% 100%,
+    #dee7eb;
+}
+.poster.night {
+  background-color: #13223c;
+  color: #fffaf0;
+}
+.poster .dateline {
+  position: absolute;
+  inset: 8% auto auto var(--inset);
+  gap: 15px;
+}
+.poster #day {
+  font:
+    600 clamp(20px, 2.9cqw, 28px) / 1 Arial,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.poster #weekday {
+  border-left: 1px solid currentColor;
+  font-size: clamp(13px, 1.6cqw, 15px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  padding-left: 15px;
+  opacity: 0.83;
+}
+.poster section {
+  position: absolute;
+  left: var(--inset);
+  top: 17%;
+  height: 36%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.poster blockquote {
+  margin: 0;
+  font: 700 min(5.45cqw, 46cqw / var(--columns), 11.4cqw / var(--lines)) / 1.45 var(--song);
+  letter-spacing: 0.045em;
+  white-space: pre;
+}
+.poster #reference {
+  font-size: clamp(13px, 1.8cqw, 18px);
+  margin-top: 1.7cqw;
+  gap: 0.24em;
+  min-height: 40px;
+}
+.poster #reference::before {
+  content: '';
+  width: 1.7em;
+  height: 1px;
+  background: currentColor;
+  margin-right: 0.55em;
+}
+.poster #reference span {
+  font-size: 0.92em;
+}
+.poster #reference svg {
+  width: 1em;
+}
+.poster #reference:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+.poster nav {
+  position: absolute;
+  inset: auto 5% 6% 6%;
+  gap: 22px;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+}
+.poster nav button {
+  width: auto;
+  height: 46px;
+  gap: 9px;
+  transition: background-color 0.2s;
+}
+.poster button:focus-visible {
+  outline-color: currentColor;
+}
+.poster #save {
+  margin-right: auto;
+  padding: 0 14px;
+}
+.poster #save[aria-pressed='true'] svg {
+  color: #ff867a;
+}
+.poster #next {
+  padding: 0 26px;
+  background: #ffffffed;
+  color: #142937;
+}
+.poster #next:hover {
+  background: white;
+}
+.poster #save:hover {
+  background: #ffffff21;
+}
+.poster output:not(:empty) {
+  bottom: 55px;
+  background: #101e2deb;
+}
+.poster-page .tabs,
+.poster-page #excerpt footer,
+.poster-page #entries button {
+  border-color: #e1e7e8;
+}
+.poster-page .tabs,
+.poster-page #excerpt footer,
+.poster-page #entries small,
+.poster-page #entries p {
+  color: #51646c;
+}
+.poster-page dialog::backdrop {
+  background: #10263666;
+  backdrop-filter: blur(6px);
+}
+.folk {
+  --accent: var(--tint);
+  --paper: #19191c;
+  color: #fafafa;
+  background: radial-gradient(
+      ellipse at 70% 45%,
+      color-mix(in srgb, var(--tint) 15%, transparent),
+      transparent 65%
+    ),
+    #09090b;
+}
+.folk .masthead .mark {
+  transform: skew(-12deg);
+}
+.folk .masthead #series {
+  background: #242428;
+}
+.folk .poster {
+  --inset: 6cqw;
+  background: #101012;
+  box-shadow:
+    0 0 0 1px #ffffff18,
+    0 24px 80px #0006;
+}
+.soundscape {
+  position: absolute;
+  width: 90%;
+  aspect-ratio: 1;
+  left: 76%;
+  top: 44%;
+  translate: -50% -50%;
+  background:
+    var(--wave) center/100% no-repeat,
+    var(--cover) left 45%/74% auto no-repeat;
+  mask-image: linear-gradient(to right, transparent 14%, #0003 23%, black 32%);
+}
+.folk .dateline {
+  z-index: 1;
+}
+.folk #date-picker {
+  position: absolute;
+  inset: 50% 0 auto;
+  translate: 0 -50%;
+  width: 100%;
+  height: max(44px, 100%);
+  opacity: 0;
+  cursor: pointer;
+}
+.folk #date-picker::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.folk .dateline:focus-within {
+  outline: 2px solid var(--tint);
+  outline-offset: 4px;
+}
+.folk #day::after {
+  content: '';
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin: 0 0.08em 0.18em 0.28em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: skew(13deg) rotate(45deg);
+}
+.folk .poster #day {
+  font:
+    900 5.7cqw/1 system-ui,
+    sans-serif;
+  font-variant-numeric: lining-nums;
+  transform: skew(-13deg);
+  letter-spacing: -0.025em;
+  color: var(--tint);
+}
+.folk .poster #weekday {
+  border: 0;
+  padding: 0;
+  font-weight: 600;
+}
+.folk .poster section {
+  inset: 0;
+  height: auto;
+}
+.folk blockquote {
+  position: absolute;
+  left: var(--inset);
+  top: 40%;
+  translate: 0 -50%;
+  font:
+    900 min(7.2cqw, 47cqw / var(--columns)) / 1.13 system-ui,
+    'PingFang SC',
+    sans-serif;
+  letter-spacing: -0.045em;
+  -webkit-text-stroke: 0.025em;
+  color: var(--tint);
+}
+.folk .poster nav {
+  inset: auto var(--inset) 4.5%;
+  border-top: 1px solid #ffffff30;
+  padding-top: 2.6cqw;
+}
+.folk .poster #next {
+  color: #101012;
+  background: var(--tint);
+  font-weight: 700;
+}
+.folk .poster #next:hover {
+  background: white;
+}
+.folk .poster #next svg {
+  fill: currentColor;
+}
+.folk .poster #save {
+  padding: 0;
+}
+.folk .poster #save:hover {
+  background: none;
+  color: var(--tint);
+}
+.folk dialog,
+.folk #original p:lang(en) {
+  color: #fafafa;
+}
+.folk .tabs,
+.folk #excerpt footer,
+.folk #entries button {
+  border-color: #ffffff24;
+}
+.folk .tabs,
+.folk #excerpt footer,
+.folk #entries small,
+.folk #entries p {
+  color: #b5b5bc;
+}
+.folk dialog::backdrop {
+  background: #000a;
+}
+.credit {
+  display: contents;
+}
+.folk .credit {
+  position: absolute;
+  left: var(--inset);
+  top: 66%;
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2cqw, 20px);
+  max-width: 47cqw;
+}
+.folk .poster #reference {
+  display: grid;
+  grid-template-columns: minmax(0, auto) max-content;
+  gap: 0.1em 0.42em;
+  text-align: left;
+  min-width: 0;
+  margin-top: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.24;
+}
+.folk .poster #reference::before {
+  display: none;
+}
+.folk #reference strong {
+  font-size: 1.22em;
+  font-weight: 800;
+}
+.folk #reference span {
+  grid-column: 1;
+  color: #d0cfd6;
+  text-wrap: balance;
+}
+.folk #reference svg {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  color: #bdbdc1;
+}
+.folk #listen {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.28em;
+  padding: 0.78em 1em 0.78em 0.7em;
+  border-radius: 30px;
+  background: #1ed760;
+  color: #09090b;
+  text-decoration: none;
+  font:
+    750 clamp(14px, 1.6cqw, 16px) / 1.2 system-ui,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.folk #listen svg {
+  width: 1.3em;
+  height: 1.3em;
+  fill: currentColor;
+}
+.folk #listen:hover {
+  background: #47ed81;
+}
+.folk #original,
+.folk #entries button,
+.folk #original p {
+  white-space: pre-line;
+}
+.folk #work {
+  font:
+    600 16px/1.4 system-ui,
+    sans-serif;
+}
+.folk #excerpt .tabs {
+  padding: 12px 0;
+}
+@media (max-width: 679px), (max-aspect-ratio: 4/5) {
+  .poster-page {
+    padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  }
+  .poster-page main {
+    width: min(560px, 100%, max(288px, calc((100svh - 90px) * 9 / 14)));
+  }
+  .poster {
+    --inset: 8cqw;
+    --cover: var(--tall);
+    aspect-ratio: 9 / 14;
+    border-radius: 6cqw;
+  }
+  .poster .dateline {
+    top: 7%;
+  }
+  .poster section {
+    top: 14%;
+    height: 29%;
+  }
+  .poster blockquote {
+    font-size: min(8.7cqw, 81cqw / var(--columns), 22cqw / var(--lines));
+  }
+  .poster #reference {
+    margin-top: 3.2cqw;
+    font-size: clamp(13px, 4cqw, 19px);
+  }
+  .poster #reference::before {
+    width: 1.24em;
+  }
+  .folk .poster {
+    aspect-ratio: auto;
+    height: clamp(155.56cqw, 100svh - 90px, 177.78cqw);
+  }
+  .soundscape {
+    width: 129%;
+    left: 50%;
+    top: 50%;
+    background-position:
+      center,
+      center 0;
+    background-size:
+      100%,
+      49% auto;
+    mask-image: linear-gradient(
+      transparent 20%,
+      #0003 24%,
+      black 31% 68%,
+      #0003 78%,
+      transparent 82%
+    );
+  }
+  .folk .poster .dateline {
+    top: 4%;
+    right: var(--inset);
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .folk .poster #day {
+    font-size: 8.8cqw;
+  }
+  .folk blockquote {
+    top: 20%;
+    left: 50%;
+    translate: -50% -50%;
+    font-size: min(11.8cqw, 88cqw / var(--columns));
+    text-align: center;
+  }
+  .folk .credit {
+    top: min(77%, 97.5% - 3.7cqw - 91px);
+    right: var(--inset);
+    max-width: none;
+    justify-content: space-between;
+  }
+  .folk .poster nav {
+    bottom: 2.5%;
+    padding-top: 3.7cqw;
+  }
+  .poster nav {
+    inset: auto 6% 4% 4%;
+    gap: 3.6cqw;
+    font-size: clamp(14px, 4cqw, 17px);
+  }
+  .poster #save {
+    padding: 0 2cqw;
+  }
+  .poster #next {
+    padding: 0 5.2cqw;
+  }
+  .poster nav button {
+    gap: 1.6cqw;
+  }
+  .poster #today {
+    font-size: 0.9em;
+  }
+}
+@container (max-width: 320px) {
+  .folk .poster #weekday {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .folk #reference strong {
+    font-size: 1.04em;
+  }
+}
