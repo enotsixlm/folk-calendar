@@ -1,6 +1,6 @@
 importScripts('./famous.js', './folk.js');
 const namePrefix = `maoxuan:${self.registration.scope}:`;
-const cacheName = `${namePrefix}18`;
+const cacheName = `${namePrefix}19`;
 const illustrations = new Set([...famousQuotes, ...folkQuotes].map((quote) => quote[5]));
 const files = [
   './',

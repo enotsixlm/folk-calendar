@@ -122,7 +122,7 @@ function folkYear(day) {
   const reserved = new Set();
   for (let n = start; n < end; n++) {
     const festival = festivalFor(n);
-    const index = festivalCards.get(festival);
+    const index = festivalCards.get(dayISO(n).slice(5)) ?? festivalCards.get(festival);
     days.set(n, { festival, index });
     if (index !== undefined) reserved.add(index);
   }

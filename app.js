@@ -148,6 +148,23 @@ function updateSaveButton() {
   if (isPoster) $('#save span').textContent = saved ? '已收藏' : '收藏';
 }
 
+function renderLyric(target, index) {
+  const [chinese, , , , original] = quotes[index];
+  target.classList.toggle('bilingual', !!original);
+  if (!original) {
+    target.textContent = chinese;
+    return;
+  }
+  const lead = document.createElement('span');
+  lead.lang = 'en';
+  lead.textContent = original;
+  const translation = document.createElement('span');
+  translation.className = 'translation';
+  translation.textContent = chinese.replaceAll('\n', ' ');
+  target.replaceChildren(lead, translation);
+  target.style.setProperty('--characters', original.length);
+}
+
 function showQuote(index) {
   current = index;
   const [text, author, work, trackId, , art] = quotes[index];
@@ -158,7 +175,8 @@ function showQuote(index) {
     ...lines.map((line) => line.length),
   );
   $('blockquote').style.setProperty('--columns', columns);
-  $('blockquote').textContent = text;
+  if (folk) renderLyric($('blockquote'), index);
+  else $('blockquote').textContent = text;
   if (isPoster) {
     const poster = $('.poster');
     if (!folk) {
@@ -202,9 +220,10 @@ $('#reference').onclick = () => {
   $('#work').textContent = byline(current);
   const original = $('#original');
   const quote = quoteKey(current);
-  original.textContent = folk ? quotes[current][0] : quote;
+  if (folk) renderLyric(original, current);
+  else original.textContent = quote;
   link.hidden = false;
-  if (english) {
+  if (!folk && english) {
     const excerpt = document.createElement('p');
     excerpt.lang = 'en';
     excerpt.textContent = passage;
@@ -266,7 +285,8 @@ function showEntries(savedOnly) {
     const key = quoteKey(index);
     if (savedOnly && !favorites.has(key)) continue;
     const entry = document.createElement('button');
-    entry.textContent = folk ? quotes[index][0] : key;
+    if (folk) renderLyric(entry, index);
+    else entry.textContent = key;
     if (current === index) entry.setAttribute('aria-current', 'true');
     const source = document.createElement('small');
     const label = folk

@@ -7,7 +7,7 @@ const folkWaves = {
 };
 
 // Lyric excerpts for the personal calendar. English excerpts have a Chinese reading translation.
-// Text, performer, song, Spotify track ID, original English, illustration, optional holiday.
+// Text, performer, song, Spotify track ID, original English, illustration, optional holiday or MM-DD.
 const folkQuotes = [
   [
     '我心里盛满了爱\n几乎吃不下东西',
@@ -398,7 +398,15 @@ const folkQuotes = [
     'You can hear the boats go by',
     'lake',
   ],
-  ['你带我乘着宇宙\n忽快忽慢', '陈粒', '祝星', '4xX2Km7PorwBkzXuYzoiLS', null, 'stars'],
+  [
+    '五颜六色的花丛\n没有一个特别喜欢的颜色',
+    '赵雷',
+    '朵',
+    '4yGFkg81EMzMF9iGSCZkLj',
+    null,
+    'bloom',
+    '03-07',
+  ],
   [
     '老人啊，看看我的生活\n我多像当年的你',
     'Neil Young',
